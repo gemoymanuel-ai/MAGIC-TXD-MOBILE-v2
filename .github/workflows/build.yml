@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip TXDEditor-Android-new-update v2.zip
+      - run: unzip TXDEditor-Android-new-updatev2.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
