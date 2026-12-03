@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip TXDEditor-Android-new-updatev7.zip
+      - run: unzip -q GTA5ModEditor-fixed2.zip -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +14,8 @@ jobs:
         with:
           gradle-version: 8.7
       - run: gradle assembleDebug
-        working-directory: TXDEditor
+        working-directory: proj
       - uses: actions/upload-artifact@v4
         with:
-          name: TXDEditor-apk
-          path: TXDEditor/app/build/outputs/apk/debug/app-debug.apk
+          name: GTA5ModEditor-apk
+          path: proj/app/build/outputs/apk/debug/app-debug.apk
