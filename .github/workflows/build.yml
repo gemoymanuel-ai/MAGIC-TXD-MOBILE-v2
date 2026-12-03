@@ -5,17 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q TXDEditor-Android-new-updatev3.zip
+      - run: unzip TXDEditor-Android-new-updatev3.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 8.7
       - run: gradle assembleDebug
-        working-directory: MagicTXD-Android
+        working-directory: TXDEditor
       - uses: actions/upload-artifact@v4
         with:
-          name: MagicTXD-apk
-          path: MagicTXD-Android/app/build/outputs/apk/debug/app-debug.apk
+          name: TXDEditor-apk
+          path: TXDEditor/app/build/outputs/apk/debug/app-debug.apk
